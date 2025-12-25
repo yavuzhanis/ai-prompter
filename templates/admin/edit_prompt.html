@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prompt Düzenle</title>
+    <style>
+        body { font-family: Arial; padding: 30px; }
+        input, textarea { width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 6px; border: 1px solid #bbb; }
+        button { padding: 10px 20px; background: #333; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<h1>Prompt Düzenle</h1>
+
+<form method="POST">
+
+    <input type="text" name="title" value="{{ prompt.title }}" required>
+
+    <input type="text" name="category" value="{{ prompt.category }}">
+
+    <input type="text" name="language" value="{{ prompt.language }}">
+
+    <textarea name="description" rows="4">{{ prompt.description }}</textarea>
+
+    <textarea name="prompt_text" rows="8">{{ prompt.prompt_text }}</textarea>
+
+    <button>Kaydet</button>
+</form>
+
+</body>
+</html>

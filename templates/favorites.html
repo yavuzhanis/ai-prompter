@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Favorilerim | AI Prompt Bank{% endblock %}
+{% block content %}
+
+<section class="min-h-screen px-6 py-20 bg-black text-white text-center">
+    <h1
+        class="text-4xl font-bold mb-8 bg-gradient-to-r from-purple-500 via-fuchsia-500 to-pink-500 bg-clip-text text-transparent">
+         Favorilerim🛡️
+    </h1>
+    <p class="text-gray-400 mb-10 max-w-2xl mx-auto">
+        Beğendiğin prompt’lar burada saklanır. Tarayıcıyı kapatsan bile kaybolmaz.
+    </p>
+
+    <!-- Favori Listesi -->
+    <div id="favContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+
+    <!-- Boş Durum -->
+    <div id="emptyState"
+        class="hidden max-w-md mx-auto bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-10 text-gray-400">
+        Henüz hiç favorin yok 💭<br> <a href="/" class="text-purple-400 underline hover:text-purple-300">Prompt keşfet
+            →</a>
+    </div>
+</section>
+
+<!-- 💜 FAVORİLERİ GÖRÜNTÜLE -->
+<script>
+    const FAV_KEY = "ai_prompt_favs";
+    const favContainer = document.getElementById("favContainer");
+    const emptyState = document.getElementById("emptyState");
+    const favs = JSON.parse(localStorage.getItem(FAV_KEY)) || [];
+
+    if (favs.length === 0) {
+        emptyState.classList.remove("hidden");
+    } else {
+        // Favori ID'lerini backend'e gönderip veri almak yerine,
+        // localStorage'da tutulan prompt'ları render edeceğiz.
+        // Şimdilik sadece ID ve bağlantı gösteriliyor.
+        favs.forEach(id => {
+            const card = document.createElement("div");
+            card.className = "rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 p-6 text-left hover:shadow-[0_0_15px_rgba(168,85,247,0.4)] hover:scale-[1.02] transition-all duration-300";
+
+            card.innerHTML = `
+        <h3 class="text-xl font-semibold text-purple-400 mb-2">
+          <a href="/prompt/${id}" class="hover:text-purple-300 transition-all">Prompt #${id}</a>
+        </h3>
+        <p class="text-gray-400 text-sm mb-4">Prompt detaylarını görmek için tıklayın.</p>
+        <button onclick="removeFav('${id}', this)"
+          class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:opacity-90 font-medium text-sm shadow-md hover:shadow-purple-500/30 transition-all">
+          🗑️ Favoriden Kaldır
+        </button>
+      `;
+            favContainer.appendChild(card);
+        });
+    }
+
+    // Favoriden kaldır
+    function removeFav(id, btn) {
+        let favs = JSON.parse(localStorage.getItem(FAV_KEY)) || [];
+        favs = favs.filter(fid => fid !== id);
+        localStorage.setItem(FAV_KEY, JSON.stringify(favs));
+        btn.parentElement.remove();
+        if (favs.length === 0) emptyState.classList.remove("hidden");
+    }
+</script>
+
+{% endblock %}

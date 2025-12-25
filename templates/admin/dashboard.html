@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Paneli</title>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e9ecf1 0%, #f7f9fc 100%);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(18px);
+            border-right: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 {
+            font-size: 22px;
+            margin-bottom: 40px;
+            font-weight: 700;
+            color: #1c1c1e;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #1c1c1e;
+            margin-bottom: 15px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            transition: 0.2s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+
+        /* MAIN */
+        .main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px 50px;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 25px;
+            color: #1c1c1e;
+        }
+
+        /* CARDS */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            padding: 25px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #1c1c1e;
+        }
+
+        .card p {
+            font-size: 32px;
+            font-weight: 700;
+            color: #007aff;
+        }
+
+        /* BUTTON */
+        .btn {
+            display: inline-block;
+            background: #007aff;
+            padding: 10px 20px;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #0066d6;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        th {
+            background: rgba(240, 240, 240, 0.8);
+            padding: 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        /* BUTTONS INSIDE TABLE */
+        .btn-edit {
+            background: #007aff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-delete {
+            background: #ff3b30;
+            padding: 8px 14px;
+            border-radius: 8px;
+            color: white;
+            border: none;
+        }
+
+        /* FORM CARD */
+        .user-form-card {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(16px);
+            padding: 30px;
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
+            max-width: 420px;
+        }
+
+        /* INPUT GROUP */
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #1d1d1f;
+            opacity: 0.85;
+        }
+
+        .input-group input,
+        .input-group select {
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #007aff;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+
+        /* SUBMIT BUTTON */
+        .btn-create {
+            width: 100%;
+            padding: 12px 16px;
+            background: #007aff;
+            border: none;
+            border-radius: 14px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-create:hover {
+            background: #0066d6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>🧊 Admin Paneli</h2>
+
+        <a href="{{ url_for('admin.admin_dashboard') }}">📊 Dashboard</a>
+        <a href="{{ url_for('add_prompt') }}">➕ Prompt Ekle</a>
+        <a href="{{ url_for('logout') }}">🔓 Çıkış Yap</a>
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <h1>Apple-style Yönetim Paneli</h1>
+
+        <!-- STATS -->
+        <div class="card-grid">
+            <div class="card">
+                <h3>Toplam Prompt</h3>
+                <p>{{ prompts|length }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Toplam Kullanıcı</h3>
+                <p>{{ users|length }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Admin Sayısı</h3>
+                <p>{{ users | selectattr("role", "equalto", "admin") | list | length }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Son Eklenen Prompt ID</h3>
+                <p>{{ prompts[0].id if prompts else "-" }}</p>
+            </div>
+        </div>
+
+
+        <!-- PROMPTS TABLE -->
+        <h2 style="margin-top:30px;">📁 Prompt Listesi</h2>
+
+        <a href="{{ url_for('add_prompt') }}" class="btn">+ Yeni Prompt</a>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Başlık</th>
+                <th>Kategori</th>
+                <th>Dil</th>
+                <th>İşlemler</th>
+            </tr>
+
+            {% for p in prompts %}
+            <tr>
+                <td>{{ p.id }}</td>
+                <td>{{ p.title }}</td>
+                <td>{{ p.category }}</td>
+                <td>{{ p.language }}</td>
+                <td>
+                    <a href="{{ url_for('admin.edit_prompt', id=p.id) }}" class="btn-edit">Düzenle</a>
+
+                    <form action="{{ url_for('admin.delete_prompt', id=p.id) }}" method="POST" style="display:inline;">
+                        <button class="btn-delete" onclick="return confirm('Silinsin mi?')">Sil</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+
+        <!-- USERS TABLE -->
+        <h2 style="margin-top:40px;">👤 Kullanıcı Yönetimi</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Kullanıcı</th>
+                <th>Rol</th>
+            </tr>
+
+            {% for u in users %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td>{{ u.username }}</td>
+                <td>{{ u.role }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+
+
+        <!-- ADD USER FORM -->
+        <h2 style="margin-top:40px; margin-bottom:20px; font-size:24px;">👤 Yeni Kullanıcı Ekle</h2>
+
+        <div class="user-form-card">
+            <form action="{{ url_for('admin.add_user') }}" method="POST">
+
+                <div class="input-group">
+                    <label>Kullanıcı Adı</label>
+                    <input type="text" name="username" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Şifre</label>
+                    <input type="password" name="password" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Rol</label>
+                    <select name="role" required>
+                        <option value="user">Kullanıcı</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-create">Kullanıcı Oluştur</button>
+            </form>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
